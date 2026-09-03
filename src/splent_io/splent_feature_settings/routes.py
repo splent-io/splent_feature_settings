@@ -15,9 +15,9 @@ from flask import (
     url_for,
 )
 from flask_babel import gettext as _
-from flask_login import login_required
 
 from splent_io.splent_feature_settings import settings_bp
+from splent_framework.decorators.decorators import role_required
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.settings.settings_schema import (
     get_config,
@@ -25,6 +25,12 @@ from splent_framework.settings.settings_schema import (
     get_schemas,
     setting_key,
 )
+
+
+# Settings decide what the whole site shows and how it behaves, so the panel is
+# for administrators. Any signed-in account used to get in, including the
+# plain readers a wiki creates for its students.
+PANEL_ROLES = ("admin",)
 
 
 def _as_form_value(field: dict, value) -> str:
@@ -40,13 +46,13 @@ def _as_form_value(field: dict, value) -> str:
 
 
 @settings_bp.route("/admin/settings", methods=["GET"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_index():
     return render_template("settings/admin/index.html", schemas=get_schemas())
 
 
 @settings_bp.route("/admin/settings/<feature>", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_feature(feature):
     schema = get_schema(feature)
     if schema is None:
