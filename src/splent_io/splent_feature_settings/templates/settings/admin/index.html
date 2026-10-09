@@ -3,8 +3,11 @@
 {% block title %}{{ _('Settings') }}{% endblock %}
 
 {% block content %}
-<h1 class="h3 mb-2">{{ _('Settings') }}</h1>
-<p class="text-muted">{{ _('Configure the behaviour of installed features.') }}</p>
+{# The admin panel's page heading, the one the dashboard and Users open with. #}
+<div class="d-flex flex-column align-items-start gap-2 mb-4">
+    <h1 class="h2 mb-0"><b>{{ _('Settings') }}</b></h1>
+    <p class="text-muted mb-0">{{ _('Configure the behaviour of installed features.') }}</p>
+</div>
 
 {% if not schemas %}
 <p class="text-muted">{{ _('No configurable features installed.') }}</p>

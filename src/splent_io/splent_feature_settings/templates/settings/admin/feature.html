@@ -3,8 +3,9 @@
 {% block title %}{{ _('%(title)s settings', title=schema.title) }}{% endblock %}
 
 {% block content %}
+{# The admin panel's page heading, the one the dashboard and Users open with. #}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
-    <h1 class="h3 mb-0">{{ _('%(title)s settings', title=schema.title) }}</h1>
+    <h1 class="h2 mb-0"><b>{{ _('%(title)s settings', title=schema.title) }}</b></h1>
     <a href="{{ url_for('settings.admin_index') }}" class="btn btn-sm btn-outline-secondary">{{ _('All settings') }}</a>
 </div>
 
