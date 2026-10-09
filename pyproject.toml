@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_settings"
-version = "0.4.0"
+version = "0.4.1"
 readme = "README.md"
 requires-python = ">=3.13"
 
@@ -35,7 +35,7 @@ archetype = "full"
 
 [tool.splent.contract.provides]
 routes     = ["/admin/settings", "/admin/settings/<feature>"]
-blueprints = []
+blueprints = ["settings_bp"]
 models     = ["Setting"]
 commands   = ["hello"]
 hooks      = ["layout.authenticated_sidebar"]
@@ -54,4 +54,4 @@ services  = ["SettingsService"]
 templates = ["settings/admin/feature.html", "settings/admin/index.html", "settings/index.html"]
 models    = ["Setting"]
 hooks     = ["layout.authenticated_sidebar"]
-routes    = false
+routes    = true
