@@ -30,6 +30,7 @@ def _admin(test_client, test_app):
     return test_client
 
 
+@pytest.mark.usefixtures("in_english")
 def test_the_index_heading_is_the_dashboards(test_client, test_app):
     html = _admin(test_client, test_app).get("/admin/settings").get_data(as_text=True)
 
