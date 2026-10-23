@@ -11,7 +11,9 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
-
+    # The panel's entry goes through the framework's menu registry and its
+    # pages extend shell('app'), both in the framework since 1.20.0.
+    "splent_framework>=1.20.0",
 ]
 
 [tool.setuptools]
@@ -26,9 +28,10 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis)
+# Run `splent feature:contract --write` to refresh it from the source.
+# A refresh keeps description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis),
+# requires.features_optional (what the scan infers is added to it)
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
@@ -53,7 +56,7 @@ signals  = []
 
 [tool.splent.contract.extensible]
 services  = ["SettingsService"]
-templates = ["settings/admin/feature.html", "settings/admin/index.html", "settings/index.html"]
+templates = ["settings/admin/feature.html", "settings/admin/index.html"]
 models    = ["Setting"]
 hooks     = ["layout.authenticated_sidebar"]
 routes    = true
