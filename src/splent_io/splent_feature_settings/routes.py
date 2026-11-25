@@ -54,10 +54,12 @@ def admin_feature(feature):
         abort(404)
     if request.method == "POST":
         # The form is filled in with what is in force, which for an untouched
-        # field is the value the product set in its environment. Storing that
-        # back would freeze it: a later change to the .env would be shadowed
-        # by a copy nobody remembers making. So a field submitted unchanged
-        # is stored empty, which means "whatever the environment says".
+        # field is the value the product set in its environment, or else the
+        # feature's default. Storing that back would freeze it: a later change
+        # to the .env, or to the default, would be shadowed by a copy nobody
+        # remembers making. So a field submitted as it is in force below the
+        # panel is stored empty, which means "whatever the environment, or
+        # the default, says".
         from splent_framework.settings.settings_schema import env_key
 
         environment = current_app.config
@@ -69,8 +71,10 @@ def admin_feature(feature):
             else:
                 submitted = (request.form.get(f["key"]) or "").strip()
 
-            from_env = environment.get(env_key(feature, f))
-            if from_env is not None and submitted == _as_form_value(f, from_env):
+            below = environment.get(env_key(feature, f))
+            if below is None:
+                below = f.get("default")
+            if below is not None and submitted == _as_form_value(f, below):
                 submitted = ""
             values[key] = submitted
 
