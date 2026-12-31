@@ -24,12 +24,12 @@ class SettingsService(BaseService):
         if has_request_context():
             value = stored_setting(key)
         else:
-            s = Setting.query.filter_by(key=key).first()
+            s = self.repository.by_key(key)
             value = s.value if s is not None else None
         return default if value in (None, "") else value
 
     def set(self, key, value):
-        s = Setting.query.filter_by(key=key).first()
+        s = self.repository.by_key(key)
         if s is None:
             s = Setting(key=key, value=value or "")
             db.session.add(s)
@@ -41,7 +41,7 @@ class SettingsService(BaseService):
 
     def set_many(self, mapping):
         for key, value in mapping.items():
-            s = Setting.query.filter_by(key=key).first()
+            s = self.repository.by_key(key)
             if s is None:
                 db.session.add(Setting(key=key, value=value or ""))
             else:
@@ -50,4 +50,4 @@ class SettingsService(BaseService):
         forget_stored_settings()
 
     def all_dict(self):
-        return {s.key: s.value for s in Setting.query.all()}
+        return {s.key: s.value for s in self.repository.all()}
